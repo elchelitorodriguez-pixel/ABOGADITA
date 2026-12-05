@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expediente N.° 08/04/2023 · El Caso de Nuestro Amor</title>
+
+  <!-- Tipografías: Playfair Display (títulos) e Inter (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* =====================================================
+   1. PALETA DE COLORES (puedes cambiarlos aquí)
+   ===================================================== */
+    :root {
+      --navy: #0b1f3a;
+      /* azul marino profundo */
+      --navy-2: #13294b;
+      /* azul marino un poco más claro */
+      --gold: #c9a45c;
+      /* dorado suave */
+      --gold-soft: #e6d3a3;
+      /* dorado claro */
+      --cream: #faf5e9;
+      /* crema */
+      --white: #ffffff;
+      --rose: #c25a6e;
+      /* acento romántico (corazones) */
+      --ink: #1b2a41;
+      /* texto sobre fondo claro */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600
+    }
+
+    section {
+      padding: 5rem 1.25rem
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto
+    }
+
+    /* Títulos de sección con filete dorado */
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      color: var(--navy);
+      margin-bottom: .5rem;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #5b6678;
+      font-size: .95rem;
+      margin-bottom: 2.5rem;
+      font-style: italic;
+    }
+
+    .rule {
+      width: 90px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 1rem
+    }
+
+    /* Aparición suave al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .8s ease, transform .8s ease
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none
+    }
+
+    /* =====================================================
+   2. HERO
+   ===================================================== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(ellipse at top, var(--navy-2) 0%, var(--navy) 70%);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+      padding-top: 3rem;
+    }
+
+    #hero::before {
+      /* marco dorado fino */
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(201, 164, 92, .45);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 760px
+    }
+
+    .eyebrow {
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      font-size: .72rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    #hero h1 {
+      font-size: clamp(1.9rem, 6.5vw, 3.6rem);
+      line-height: 1.15;
+      margin-bottom: .75rem
+    }
+
+    #hero h1 em {
+      color: var(--gold-soft);
+      font-style: italic
+    }
+
+    .hero-sub {
+      color: #c9d2e3;
+      font-weight: 300;
+      max-width: 520px;
+      margin: 0 auto 1.5rem
+    }
+
+    .counter {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      padding: .55rem 1.2rem;
+      border-radius: 999px;
+      font-size: .85rem;
+      color: var(--gold-soft);
+      letter-spacing: .04em;
+    }
+
+    .counter strong {
+      color: var(--white);
+      font-weight: 600
+    }
+
+    /* --- Balanza animada --- */
+    .scale-box {
+      width: min(320px, 78vw);
+      margin: 0 auto 1.25rem
+    }
+
+    .scale-box svg {
+      width: 100%;
+      height: auto;
+      overflow: visible
+    }
+
+    /* El brazo oscila y se equilibra */
+    .beam {
+      transform-origin: 160px 60px;
+      animation: beamSettle 5s ease-out forwards
+    }
+
+    @keyframes beamSettle {
+      0% {
+        transform: rotate(-12deg)
+      }
+
+      25% {
+        transform: rotate(8deg)
+      }
+
+      50% {
+        transform: rotate(-4deg)
+      }
+
+      75% {
+        transform: rotate(1.5deg)
+      }
+
+      100% {
+        transform: rotate(0)
+      }
+    }
+
+    /* Los platillos suben/bajan igual que los extremos del brazo (≈ 100px * sin ángulo) */
+    .pan-l {
+      animation: panL 5s ease-out forwards
+    }
+
+    .pan-r {
+      animation: panR 5s ease-out forwards
+    }
+
+    @keyframes panL {
+      0% {
+        transform: translateY(21px)
+      }
+
+      25% {
+        transform: translateY(-14px)
+      }
+
+      50% {
+        transform: translateY(7px)
+      }
+
+      75% {
+        transform: translateY(-3px)
+      }
+
+      100% {
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes panR {
+      0% {
+        transform: translateY(-21px)
+      }
+
+      25% {
+        transform: translateY(14px)
+      }
+
+      50% {
+        transform: translateY(-7px)
+      }
+
+      75% {
+        transform: translateY(3px)
+      }
+
+      100% {
+        transform: translateY(0)
+      }
+    }
+
+    .heart-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulse 1.8s ease-in-out infinite 5s
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.18)
+      }
+    }
+
+    /* Corazones flotando de fondo */
+    .floaties {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden
+    }
+
+    .floaties span {
+      position: absolute;
+      bottom: -40px;
+      color: var(--gold);
+      opacity: 0;
+      font-size: 1rem;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0
+      }
+
+      10% {
+        opacity: .5
+      }
+
+      100% {
+        transform: translateY(-110vh) rotate(25deg);
+        opacity: 0
+      }
+    }
+
+    .scroll-hint {
+      margin-top: 2.2rem;
+      font-size: .75rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: .85
+    }
+
+    /* =====================================================
+   3. CLÁUSULAS (acordeón)
+   ===================================================== */
+    #clausulas {
+      background: var(--cream)
+    }
+
+    .clause {
+      background: var(--white);
+      border: 1px solid #e8dfc8;
+      border-left: 4px solid var(--gold);
+      border-radius: 6px;
+      margin-bottom: .9rem;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(11, 31, 58, .05);
+      transition: box-shadow .3s;
+    }
+
+    .clause:hover {
+      box-shadow: 0 6px 18px rgba(11, 31, 58, .1)
+    }
+
+    .clause button {
+      width: 100%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font: inherit;
+      color: var(--navy);
+    }
+
+    .clause .num {
+      flex: none;
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: .95rem;
+      min-width: 5.6rem;
+    }
+
+    .clause .ttl {
+      flex: 1;
+      font-weight: 500
+    }
+
+    .clause .chev {
+      flex: none;
+      transition: transform .35s;
+      color: var(--gold)
+    }
+
+    .clause.open .chev {
+      transform: rotate(180deg)
+    }
+
+    .clause .body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .45s ease
+    }
+
+    .clause .body p {
+      padding: 0 1.25rem 1.2rem 1.25rem;
+      color: #3d4a60;
+      font-size: .97rem;
+      border-top: 1px dashed #e8dfc8;
+      padding-top: 1rem;
+      margin: 0 1.25rem;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    @media(max-width:520px) {
+      .clause button {
+        flex-wrap: wrap;
+        gap: .2rem
+      }
+
+      .clause .num {
+        min-width: 100%
+      }
+    }
+
+    /* =====================================================
+   4. PRUEBAS DOCUMENTALES (galería)
+   ===================================================== */
+    #pruebas {
+      background: linear-gradient(180deg, var(--cream), #f1e9d3)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.6rem
+    }
+
+    .exhibit {
+      background: var(--white);
+      padding: .9rem .9rem 1.2rem;
+      border: 1px solid #e3d8ba;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(11, 31, 58, .1);
+      position: relative;
+      transition: transform .35s;
+    }
+
+    .exhibit:nth-child(odd) {
+      transform: rotate(-1deg)
+    }
+
+    .exhibit:nth-child(even) {
+      transform: rotate(1deg)
+    }
+
+    .exhibit:hover {
+      transform: rotate(0) translateY(-4px)
+    }
+
+    .exhibit .tag {
+      position: absolute;
+      top: -12px;
+      left: 14px;
+      background: var(--navy);
+      color: var(--gold-soft);
+      font-size: .7rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: .3rem .8rem;
+      border-radius: 2px;
+    }
+
+    .exhibit .photo {
+      aspect-ratio: 4/5;
+      background: var(--navy);
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-soft);
+      text-align: center;
+    }
+
+    .exhibit .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    .exhibit .placeholder {
+      padding: 1rem;
+      font-size: .82rem;
+      opacity: .85
+    }
+
+    .exhibit .placeholder b {
+      display: block;
+      font-size: 2rem;
+      margin-bottom: .4rem
+    }
+
+    .exhibit figcaption {
+      margin-top: .9rem;
+      font-size: .92rem;
+      color: #3d4a60
+    }
+
+    .exhibit figcaption strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: 1.05rem;
+      margin-bottom: .2rem
+    }
+
+    /* =====================================================
+   5. SENTENCIA FINAL
+   ===================================================== */
+    #sentencia {
+      background: radial-gradient(ellipse at center, var(--navy-2), var(--navy));
+      color: var(--cream);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+    }
+
+    #sentencia .section-title {
+      color: var(--cream)
+    }
+
+    #sentencia .section-sub {
+      color: #aeb9cf
+    }
+
+    .btn-gavel {
+      background: linear-gradient(135deg, var(--gold), #a8823a);
+      color: var(--navy);
+      border: none;
+      cursor: pointer;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: .06em;
+      padding: 1rem 2.4rem;
+      border-radius: 999px;
+      box-shadow: 0 8px 28px rgba(201, 164, 92, .35);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .btn-gavel:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(201, 164, 92, .5)
+    }
+
+    .btn-gavel:active {
+      transform: scale(.97)
+    }
+
+    .btn-gavel[disabled] {
+      opacity: .55;
+      cursor: default;
+      transform: none
+    }
+
+    /* Sello oficial */
+    .stamp {
+      display: inline-block;
+      margin: 2rem auto 1rem;
+      border: 5px double var(--rose);
+      color: var(--rose);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 8vw, 3rem);
+      letter-spacing: .15em;
+      padding: .3rem 1.4rem;
+      border-radius: 8px;
+      background: rgba(250, 245, 233, .06);
+      opacity: 0;
+      transform: scale(3) rotate(-14deg);
+    }
+
+    .stamp.slam {
+      animation: slam .55s cubic-bezier(.2, 1.3, .4, 1) forwards
+    }
+
+    @keyframes slam {
+      0% {
+        opacity: 0;
+        transform: scale(3) rotate(-14deg)
+      }
+
+      70% {
+        opacity: 1;
+        transform: scale(.92) rotate(-8deg)
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(-8deg)
+      }
+    }
+
+    .verdict {
+      max-width: 620px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1s .5s, transform 1s .5s;
+    }
+
+    .verdict.show {
+      opacity: 1;
+      transform: none
+    }
+
+    .verdict p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.15rem, 4vw, 1.6rem);
+      line-height: 1.5
+    }
+
+    .verdict p+p {
+      margin-top: .8rem;
+      color: var(--gold-soft);
+      font-style: italic
+    }
+
+    .signature {
+      margin-top: 1.8rem;
+      font-size: .85rem;
+      color: #aeb9cf;
+      letter-spacing: .08em
+    }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50
+    }
+
+    footer {
+      background: var(--navy);
+      color: #8f9bb3;
+      text-align: center;
+      font-size: .78rem;
+      padding: 1.4rem;
+      letter-spacing: .06em
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======================= HERO ======================= -->
+  <section id="hero">
+    <div class="floaties" id="floaties"></div>
+    <div class="hero-inner">
+
+      <!-- Balanza de la justicia (SVG) con corazones en los platillos -->
+      <div class="scale-box">
+        <svg viewBox="0 0 320 250" aria-label="Balanza de la justicia equilibrada con corazones">
+          <!-- Poste y base -->
+          <g stroke="#c9a45c" fill="none" stroke-width="3" stroke-linecap="round">
+            <line x1="160" y1="60" x2="160" y2="215" />
+            <path d="M115 225 H205" />
+            <path d="M130 215 H190" />
+          </g>
+          <circle cx="160" cy="52" r="8" fill="#c9a45c" />
+
+          <!-- Brazo (se mueve) -->
+          <g class="beam">
+            <line x1="60" y1="60" x2="260" y2="60" stroke="#e6d3a3" stroke-width="4" stroke-linecap="round" />
+          </g>
+
+          <!-- Platillo izquierdo -->
+          <g transform="translate(60,60)">
+            <g class="pan-l">
+              <g stroke="#c9a45c" stroke-width="1.5">
+                <line x1="0" y1="0" x2="-34" y2="82" />
+                <line x1="0" y1="0" x2="34" y2="82" />
+              </g>
+              <path d="M-42 82 H42 Q36 108 0 108 Q-36 108 -42 82 Z" fill="#c9a45c" />
+              <path class="heart-pulse"
+                d="M0 80 C-16 66 -22 54 -12 48 C-6 44 0 49 0 53 C0 49 6 44 12 48 C22 54 16 66 0 80 Z" fill="#c25a6e" />
+            </g>
+          </g>
+
+          <!-- Platillo derecho -->
+          <g transform="translate(260,60)">
+            <g class="pan-r">
+              <g stroke="#c9a45c" stroke-width="1.5">
+                <line x1="0" y1="0" x2="-34" y2="82" />
+                <line x1="0" y1="0" x2="34" y2="82" />
+              </g>
+              <path d="M-42 82 H42 Q36 108 0 108 Q-36 108 -42 82 Z" fill="#c9a45c" />
+              <path class="heart-pulse"
+                d="M0 80 C-16 66 -22 54 -12 48 C-6 44 0 49 0 53 C0 49 6 44 12 48 C22 54 16 66 0 80 Z" fill="#c25a6e" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <p class="eyebrow">Bufete del Corazón · Acta de Registro</p>
+
+      <!-- ✏️ EDITA AQUÍ el título. La fecha del expediente es la de su aniversario -->
+      <h1>Expediente N.° 08/04/2023:<br><em>El Caso de Nuestro Amor</em></h1>
+
+      <!-- ✏️ EDITA AQUÍ: pon su nombre y el tuyo -->
+      <p class="hero-sub">
+        Demandante: <strong>Stivent. R</strong> · Demandada: <strong>Katia. G</strong><br>
+        Causa: amor desmedido, con agravante de felicidad.
+      </p>
+
+      <!-- Contador automático de días juntos (cambia la fecha en el <script>) -->
+      <div class="counter">Vigente desde hace <strong id="dias">…</strong> días</div>
+
+      <p class="scroll-hint">Desliza para ver el expediente ↓</p>
+    </div>
+  </section>
+
+
+  <!-- ======================= CLÁUSULAS ======================= -->
+  <section id="clausulas">
+    <div class="wrap">
+      <div class="rule"></div>
+      <h2 class="section-title reveal">Cláusulas del Contrato</h2>
+      <p class="section-sub reveal">Toca cada cláusula para leer la letra pequeña (que en realidad es muy grande).</p>
+      <!-- Las cláusulas se generan desde la lista CLAUSULAS en el <script> -->
+      <div id="clausulas-list"></div>
+    </div>
+  </section>
+
+
+  <!-- ======================= PRUEBAS ======================= -->
+  <section id="pruebas">
+    <div class="wrap">
+      <div class="rule"></div>
+      <h2 class="section-title reveal">Pruebas Documentales</h2>
+      <p class="section-sub reveal">Material probatorio admitido sin objeción por este tribunal.</p>
+      <!-- Las pruebas se generan desde la lista PRUEBAS en el <script> -->
+      <div class="grid" id="pruebas-grid"></div>
+    </div>
+  </section>
+
+
+  <!-- ======================= SENTENCIA ======================= -->
+  <section id="sentencia">
+    <div class="wrap">
+      <div class="rule"></div>
+      <h2 class="section-title">Sentencia Final</h2>
+      <p class="section-sub">Concluido el juicio, este tribunal está listo para resolver.</p>
+
+      <button class="btn-gavel" id="btn-sentencia">⚖ Dictar Sentencia</button>
+
+      <div><span class="stamp" id="stamp">CULPABLE</span></div>
+
+      <!-- ✏️ EDITA AQUÍ el texto de la sentencia -->
+      <div class="verdict" id="verdict">
+        <p>Culpable de robarse mi corazón.</p>
+        <p>Condena: Cadena perpetua a mi lado, sin derecho a fianza.</p>
+        <p class="signature">— Dado y firmado con amor, Stivent. R · 08/04/2023 → siempre</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Pagina especial para mi katita</footer>
+
+  <canvas id="confetti"></canvas>
+
+
+  <script>
+    /* =====================================================
+       ✏️ ZONA DE EDICIÓN — Cambia solo lo que está aquí
+       ===================================================== */
+
+    /* Fecha en que empezó todo (AAAA-MM-DD). 8 de abril de 2023 */
+    const FECHA_INICIO = "2023-04-08";
+
+    /* ---------- CLÁUSULAS ----------
+       Cada una tiene: titulo (lo que se ve cerrado) y mensaje (lo que se despliega).
+       Puedes agregar, borrar o reordenar. Cada línea entre llaves { } es una cláusula. */
+    const CLAUSULAS = [
+      {
+        titulo: "Del apoyo incondicional en épocas de parciales",
+        mensaje: "Me comprometo a estar a tu lado, escucharte repasar leyes y recordarte que sí vas a poder."
+      },
+      {
+        titulo: "De los abrazos obligatorios",
+        mensaje: "Todo abrazo solicitado será concedido sin trámite previo."
+      },
+      {
+        titulo: "De la paciencia ante los códigos y artículos",
+        mensaje: "Me comprometo a escuchar cada libro y cada articulo que quieras leer, y estar atento"
+      },
+      {
+        titulo: "De la compañía en las buenas, en las malas y en los exámenes orales",
+        mensaje: "Estaré en primera fila, aunque solo me dejen esperarte afuera."
+      },
+      {
+        titulo: "De la vigencia perpetua",
+        mensaje: "Este contrato no tiene fecha de vencimiento ni cláusula de rescisión, porque nuestro amor es para siempre y quiero verte ser una gran abogada."
+      }
+    ];
+
+    /* ---------- PRUEBAS DOCUMENTALES (FOTOS) ----------
+       Cómo poner tus fotos:
+       1) Guarda las fotos en la MISMA carpeta que este archivo (por ejemplo: foto1.jpg)
+          o en una subcarpeta (por ejemplo: "fotos/foto1.jpg").
+       2) Escribe la ruta en "src". Si lo dejas vacío "", se muestra un recuadro de ejemplo.
+       Puedes agregar más pruebas copiando una línea { ... },  */
+    const PRUEBAS = [
+      { etiqueta: "Prueba A", src: "fotos/1.jpeg", titulo: "Foto de la demandada de bebe", desc: "Consta que ese dia de su graduación la demandada no sabia el rol que le esperaria." },
+      { etiqueta: "Prueba B", src: "fotos/2.jpeg", titulo: "Foto más fuerte", desc: "Evidencia irrefutable de que la acusada es tan hermosa." },
+      { etiqueta: "Prueba C", src: "fotos/3.jpeg", titulo: "Sonrisa en flagrancia", desc: "Imagen que demuestra el motivo principal de la condena." }
+    ];
+
+    /* =====================================================
+       FIN DE LA ZONA DE EDICIÓN (lo de abajo es el funcionamiento)
+       ===================================================== */
+
+
+    /* ---- Contador de días ---- */
+    (function () {
+      const inicio = new Date(FECHA_INICIO + "T00:00:00");
+      const dias = Math.max(0, Math.floor((new Date() - inicio) / 86400000));
+      document.getElementById("dias").textContent = dias.toLocaleString("es-SV");
+    })();
+
+    /* ---- Corazones flotando en el hero ---- */
+    (function () {
+      const box = document.getElementById("floaties");
+      for (let i = 0; i < 14; i++) {
+        const s = document.createElement("span");
+        s.textContent = "♥";
+        s.style.left = Math.random() * 100 + "%";
+        s.style.fontSize = (0.8 + Math.random() * 1.2) + "rem";
+        s.style.animationDuration = (9 + Math.random() * 10) + "s";
+        s.style.animationDelay = (Math.random() * 10) + "s";
+        box.appendChild(s);
+      }
+    })();
+
+    /* ---- Render de cláusulas (acordeón) ---- */
+    (function () {
+      const ordinales = ["Primera", "Segunda", "Tercera", "Cuarta", "Quinta", "Sexta", "Séptima", "Octava", "Novena", "Décima"];
+      const list = document.getElementById("clausulas-list");
+      CLAUSULAS.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "clause reveal";
+        el.innerHTML = `
+      <button aria-expanded="false">
+        <span class="num">Cláusula ${ordinales[i] || (i + 1)}</span>
+        <span class="ttl"></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="body"><p></p></div>`;
+        el.querySelector(".ttl").textContent = c.titulo;
+        el.querySelector(".body p").textContent = c.mensaje;
+        const btn = el.querySelector("button"), body = el.querySelector(".body");
+        btn.addEventListener("click", () => {
+          const abierta = el.classList.toggle("open");
+          btn.setAttribute("aria-expanded", abierta);
+          body.style.maxHeight = abierta ? body.scrollHeight + "px" : 0;
+        });
+        list.appendChild(el);
+      });
+    })();
+
+    /* ---- Render de pruebas (galería) ---- */
+    (function () {
+      const grid = document.getElementById("pruebas-grid");
+      PRUEBAS.forEach(p => {
+        const fig = document.createElement("figure");
+        fig.className = "exhibit reveal";
+        fig.innerHTML = `<span class="tag"></span><div class="photo"></div><figcaption><strong></strong><span></span></figcaption>`;
+        fig.querySelector(".tag").textContent = p.etiqueta;
+        fig.querySelector("strong").textContent = p.titulo;
+        fig.querySelector("figcaption span").textContent = p.desc;
+        const photo = fig.querySelector(".photo");
+        const placeholder = () => { photo.innerHTML = `<div class="placeholder"><b>📷</b>Aquí va la foto de<br>${p.etiqueta}<br><small>(edita la ruta en PRUEBAS)</small></div>`; };
+        if (p.src) {
+          const img = new Image();
+          img.alt = p.titulo; img.loading = "lazy";
+          img.onerror = placeholder;           // si la ruta falla, muestra el recuadro
+          img.src = p.src;
+          photo.appendChild(img);
+        } else placeholder();
+        grid.appendChild(fig);
+      });
+    })();
+
+    /* ---- Animación al hacer scroll ---- */
+    (function () {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+      }, { threshold: .15 });
+      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    })();
+
+    /* ---- Sentencia: sello + confeti ---- */
+    (function () {
+      const btn = document.getElementById("btn-sentencia");
+      const stamp = document.getElementById("stamp");
+      const verdict = document.getElementById("verdict");
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      let parts = [], running = false;
+
+      function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+      addEventListener("resize", resize); resize();
+
+      const colores = ["#c9a45c", "#e6d3a3", "#faf5e9", "#c25a6e", "#ffffff"];
+
+      function lanzar() {
+        parts = [];
+        for (let i = 0; i < 170; i++) {
+          parts.push({
+            x: innerWidth / 2 + (Math.random() - .5) * 120,
+            y: innerHeight * 0.55,
+            vx: (Math.random() - .5) * 16,
+            vy: -Math.random() * 17 - 4,
+            g: .28 + Math.random() * .12,
+            s: 5 + Math.random() * 7,
+            r: Math.random() * 6.28,
+            vr: (Math.random() - .5) * .3,
+            c: colores[Math.floor(Math.random() * colores.length)],
+            heart: Math.random() < .3
+          });
+        }
+        if (!running) { running = true; requestAnimationFrame(loop); }
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        parts.forEach(p => {
+          p.vy += p.g; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.r += p.vr;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+          if (p.heart) { ctx.font = (p.s * 2.2) + "px serif"; ctx.fillText("♥", -p.s, p.s); }
+          else ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+          ctx.restore();
+        });
+        parts = parts.filter(p => p.y < canvas.height + 40);
+        if (parts.length) { requestAnimationFrame(loop); }
+        else { running = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+      }
+
+      btn.addEventListener("click", () => {
+        btn.disabled = true;
+        stamp.classList.add("slam");
+        setTimeout(() => { lanzar(); verdict.classList.add("show"); }, 380);
+        setTimeout(lanzar, 1300);   // segunda ráfaga
+        setTimeout(() => { btn.disabled = false; btn.textContent = "⚖ Dictar Sentencia otra vez"; }, 2600);
+      });
+    })();
+  </script>
+</body>
+
+</html>
